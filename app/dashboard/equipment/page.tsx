@@ -172,7 +172,11 @@ export default function EquipmentPage() {
         equipment.plate_no?.toLowerCase().includes(searchQuery.toLowerCase()) ||
         equipment.type?.toLowerCase().includes(searchQuery.toLowerCase()) ||
         equipment.machine_group?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        equipment.location?.toLowerCase().includes(searchQuery.toLowerCase())
+        equipment.location?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        equipment.plate_no?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        equipment.chassis_no_serial_no?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        equipment.current_status?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        equipment.remark?.toLowerCase().includes(searchQuery.toLowerCase())
 
       const matchesStatus =
         statusFilter === "all" || equipment.current_status?.toLowerCase().includes(statusFilter.toLowerCase())
