@@ -193,7 +193,7 @@ export default function DashboardPage() {
           <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
             Dashboard
           </h1>
-          <p className="text-muted-foreground mt-1">Welcome back! Here's your maintenance overview.</p>
+          <p className="text-muted-foreground mt-1">Welcome ! Here's your maintenance overview.</p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm">
