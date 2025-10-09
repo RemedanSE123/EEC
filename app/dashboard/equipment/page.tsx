@@ -163,23 +163,26 @@ export default function EquipmentPage() {
     }
   }
 
-  const filteredEquipment = machineryData.filter((equipment) => {
-    const matchesSearch =
-      equipment.detail_description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      equipment.machine_code?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      equipment.model?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      equipment.plate_no?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      equipment.type?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      equipment.machine_group?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      equipment.location?.toLowerCase().includes(searchQuery.toLowerCase())
+ const filteredEquipment = Array.isArray(machineryData)
+  ? machineryData.filter((equipment) => {
+      const matchesSearch =
+        equipment.detail_description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        equipment.machine_code?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        equipment.model?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        equipment.plate_no?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        equipment.type?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        equipment.machine_group?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        equipment.location?.toLowerCase().includes(searchQuery.toLowerCase())
 
-    const matchesStatus =
-      statusFilter === "all" || equipment.current_status?.toLowerCase().includes(statusFilter.toLowerCase())
+      const matchesStatus =
+        statusFilter === "all" || equipment.current_status?.toLowerCase().includes(statusFilter.toLowerCase())
 
-    const matchesType = typeFilter === "all" || equipment.type?.toLowerCase() === typeFilter.toLowerCase()
+      const matchesType =
+        typeFilter === "all" || equipment.type?.toLowerCase() === typeFilter.toLowerCase()
 
-    return matchesSearch && matchesStatus && matchesType
-  })
+      return matchesSearch && matchesStatus && matchesType
+    })
+  : [] // return empty array if machineryData is not an array
 
   const totalPages = Math.ceil(filteredEquipment.length / ITEMS_PER_PAGE)
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE
