@@ -130,14 +130,14 @@ export default function DashboardLayout({
                   <User className="h-4 w-4" />
                   <div className="flex flex-col">
                     <span>Profile</span>
-                    <span className="text-xs text-muted-foreground">View your profile</span>
+              
                   </div>
                 </DropdownMenuItem>
                 <DropdownMenuItem className="flex items-center gap-2 cursor-pointer">
                   <Settings className="h-4 w-4" />
                   <div className="flex flex-col">
                     <span>Settings</span>
-                    <span className="text-xs text-muted-foreground">System preferences</span>
+                    
                   </div>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
@@ -145,7 +145,7 @@ export default function DashboardLayout({
                   <LogOut className="h-4 w-4" />
                   <div className="flex flex-col">
                     <span>Log out</span>
-                    <span className="text-xs text-muted-foreground">Sign out of system</span>
+                    
                   </div>
                 </DropdownMenuItem>
               </DropdownMenuContent>
