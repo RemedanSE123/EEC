@@ -272,7 +272,7 @@ export default function LandingPage() {
 
               <div className="flex flex-col">
                 <span className="text-sm font-bold bg-gradient-to-r from-cyan-600 to-teal-500 bg-clip-text text-transparent">
-                   Ethiopia Engineering Corporation (EEC)
+                   Ethiopian Engineering Corporation - Construction
                 </span>
                 <span className="text-xs text-muted-foreground font-medium">Internal Management System</span>
               </div>
@@ -344,7 +344,7 @@ export default function LandingPage() {
                 >
                   EEC{" "}
                   <span className="bg-gradient-to-r from-cyan-600 to-teal-500 bg-clip-text text-transparent">
-                     Management System
+                      Maintenance Management System
                   </span>
                 </motion.h1>
 

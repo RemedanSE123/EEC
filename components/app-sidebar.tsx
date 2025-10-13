@@ -74,7 +74,7 @@ const menuItems: MenuItem[] = [
     items: [
       {
         title: "All Equipment",
-        url: "/dashboard/equipment",
+        url: "/dashboard/machinery",
       },
       {
         title: "Equipment Register",
@@ -117,25 +117,30 @@ const menuItems: MenuItem[] = [
       },
     ],
   },
-  {
-    title: "Preventive Maintenance",
-    url: "/dashboard/preventive-maintenance",
-    icon: Calendar,
-    items: [
-      {
-        title: "PM Schedules",
-        url: "/dashboard/preventive-maintenance",
-      },
-      {
-        title: "Checklists",
-        url: "/dashboard/preventive-maintenance/checklists",
-      },
-      {
-        title: "Condition Monitoring",
-        url: "/dashboard/preventive-maintenance/monitoring",
-      },
-    ],
-  },
+  // Add this to your menuItems array after the existing items
+{
+  title: "Maintenance Forms",
+  url: "/dashboard/forms",
+  icon: FileText,
+  items: [
+    {
+      title: "Maintenance Request Form",
+      url: "/dashboard/forms/maintenance-request",
+    },
+    {
+      title: "Maintenance Job Order",
+      url: "/dashboard/forms/job-order",
+    },
+    {
+      title: "Technician Time Sheet",
+      url: "/dashboard/forms/technician-timesheet",
+    },
+    {
+      title: "Technician Service Report",
+      url: "/dashboard/forms/technician-report",
+    },
+  ],
+},
   {
     title: "Inventory & Parts",
     url: "/dashboard/inventory",
