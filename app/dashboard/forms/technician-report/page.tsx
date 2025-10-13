@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -36,223 +36,284 @@ export default function TechnicianServiceReport() {
     window.print()
   }
 
+  const lineInput = "border-0 border-b border-black rounded-none px-0 py-1 h-7 text-[14px] bg-transparent focus-visible:ring-0 focus-visible:border-b-2 focus-visible:border-black"
+
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Technician Service Report</h1>
-          <p className="text-muted-foreground">
-            Comprehensive service and maintenance reporting
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={handlePrint}>
-            <Printer className="h-4 w-4 mr-2" />
-            Print
-          </Button>
-          <Button>
-            <Download className="h-4 w-4 mr-2" />
-            Download PDF
-          </Button>
-        </div>
+    <div className="max-w-5xl mx-auto p-4 space-y-4 print:p-6 print:space-y-2 print:scale-[0.95] print:font-[Arial]">
+      <div className="flex justify-end gap-2 print:hidden">
+        <Button variant="outline" onClick={handlePrint}>
+          <Printer className="h-4 w-4 mr-2" />
+          Print
+        </Button>
+        <Button>
+          <Download className="h-4 w-4 mr-2" />
+          Download PDF
+        </Button>
       </div>
 
-      {/* Form */}
-      <Card className="print:shadow-none">
-        <CardHeader className="text-center border-b print:border-b-2">
-          <div className="flex items-center justify-between mb-4">
-            <img 
-              src="/EEC LOGO.png" 
-              alt="EEC Logo" 
-              className="h-16 w-16 object-contain"
-            />
-            <div className="text-center flex-1">
-              <CardTitle className="text-2xl font-bold">Ethiopia Engineering Corporation</CardTitle>
-              <CardDescription className="text-lg">Technician Service Report</CardDescription>
+      <Card className="border border-black shadow-none print:shadow-none">
+        <CardHeader className="border-b border-black pb-3">
+          <div className="grid grid-cols-3 items-center gap-4">
+            {/* Left Column - Logo */}
+            <div className="flex justify-start">
+              <img src="/EEC LOGO.png" alt="EEC Logo" className="h-16 w-auto" />
             </div>
-            <div className="text-sm text-right">
-              <p>Document No: CSF/EEC/CONSTR/PE/024</p>
-              <p>Issue No: 1</p>
-              <p>Page 1 of 1</p>
+
+            {/* Center Column - Corporation Name */}
+            <div className="text-center leading-tight">
+              <p className="text-[15px] font-bold">
+                የኢትዮጵያ ኢንጂነሪንግ ኮርፖሬሽን - ኮንስትራክሽን
+              </p>
+              <p className="text-[15px] font-bold">
+                Ethiopian Engineering Corporation - Construction
+              </p>
+            </div>
+
+            {/* Right Column - Document Info */}
+            <div className="text-right text-[12px] leading-snug">
+              <p>
+                TECHNICIAN SERVICE REPORT / ቴክኒሽያን ሰርቪስ ሪፖርት
+              </p>
+              <p>
+                <b>Document No:</b> CSF/EEC/CONSTR/PE/021
+              </p>
+              <p>
+                <b>Issue No:</b> 1
+              </p>
+              <p>
+                <b>Page No:</b> 1 of 1
+              </p>
             </div>
           </div>
+
+          {/* Title Centered Below */}
+          <h2 className="text-center text-lg font-bold mt-4 underline underline-offset-2">
+            TECHNICIAN SERVICE REPORT / ቴክኒሽያን ሰርቪስ ሪፖርት
+          </h2>
         </CardHeader>
-        <CardContent className="space-y-6 pt-6">
+
+        <CardContent className="p-4 space-y-6">
           {/* Header Information */}
           <div className="grid grid-cols-2 gap-6">
             <div className="space-y-2">
-              <Label htmlFor="jobOrderNo" className="font-semibold">
-                Job Order No.
-              </Label>
+              <Label className="text-sm font-semibold">Job Order No. / የስራ ትዕዛዝ ቁጥር:</Label>
               <Input
-                id="jobOrderNo"
+                className={lineInput}
                 value={formData.jobOrderNo}
                 onChange={(e) => setFormData(prev => ({ ...prev, jobOrderNo: e.target.value }))}
-                placeholder="Job order number"
               />
             </div>
             <div className="space-y-2">
-              <Label className="font-semibold">Date</Label>
-              <Input type="date" />
+              <Label className="text-sm font-semibold">Date / ቀን:</Label>
+              <Input type="date" className={lineInput} />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="nameDepartment" className="font-semibold">
-              Name/Department
-            </Label>
+            <Label className="text-sm font-semibold">Name/Department / ስም/የስራ ክፍል:</Label>
             <Input
-              id="nameDepartment"
+              className={lineInput}
               value={formData.nameDepartment}
               onChange={(e) => setFormData(prev => ({ ...prev, nameDepartment: e.target.value }))}
-              placeholder="Name and department"
             />
           </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="equipmentDetail" className="font-semibold">
-              Equipment Detail
-            </Label>
-            <Input
-              id="equipmentDetail"
-              value={formData.equipmentDetail}
-              onChange={(e) => setFormData(prev => ({ ...prev, equipmentDetail: e.target.value }))}
-              placeholder="Equipment details"
-            />
-          </div>
-
-          {/* Issues Table */}
-          <div className="space-y-4">
-            <h3 className="font-bold text-lg">Equipment Issues</h3>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-12">No.</TableHead>
-                  <TableHead>Chassis No.</TableHead>
-                  <TableHead>Plate/Serial No.</TableHead>
-                  <TableHead>km/Hour/Days</TableHead>
-                  <TableHead>Location</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {issues.map((issue) => (
-                  <TableRow key={issue.id}>
-                    <TableCell>{issue.id}</TableCell>
-                    <TableCell>
-                      <Input
-                        placeholder="Chassis number"
-                        value={issue.chassisNo}
-                        onChange={(e) => {
-                          const newIssues = [...issues]
-                          newIssues[issue.id - 1].chassisNo = e.target.value
-                          setIssues(newIssues)
-                        }}
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <Input
-                        placeholder="Plate/Serial number"
-                        value={issue.plateSerialNo}
-                        onChange={(e) => {
-                          const newIssues = [...issues]
-                          newIssues[issue.id - 1].plateSerialNo = e.target.value
-                          setIssues(newIssues)
-                        }}
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <Input
-                        placeholder="Reading"
-                        value={issue.km}
-                        onChange={(e) => {
-                          const newIssues = [...issues]
-                          newIssues[issue.id - 1].km = e.target.value
-                          setIssues(newIssues)
-                        }}
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <Input
-                        placeholder="Location"
-                        value={issue.location}
-                        onChange={(e) => {
-                          const newIssues = [...issues]
-                          newIssues[issue.id - 1].location = e.target.value
-                          setIssues(newIssues)
-                        }}
-                      />
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-
-          {/* Technician Report Section */}
-          <div className="space-y-4 border-t pt-6">
-            <h3 className="font-bold text-lg">Technician's Report</h3>
-            
-            <div className="space-y-2">
-              <Label className="font-semibold">Problem or Part Causing Failure</Label>
-              <Textarea
-                placeholder="Describe the problem or part causing failure..."
-                rows={3}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label className="font-semibold">Repair/Service Actions Taken</Label>
-              <Textarea
-                placeholder="Describe repair/service actions taken..."
-                rows={3}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="technicianName" className="font-semibold">
-                Technician's Name
-              </Label>
+    <div className="space-y-2">
+              <Label className="text-sm font-semibold">Technician's Name / የቴክኒሽያን ስም:</Label>
               <Input
-                id="technicianName"
+                className={lineInput}
                 value={formData.technicianName}
                 onChange={(e) => setFormData(prev => ({ ...prev, technicianName: e.target.value }))}
-                placeholder="Technician name"
               />
             </div>
+          <div className="space-y-2">
+            <Label className="text-sm font-semibold">Equipment Detail / የመሳሪያው መግለጫ:</Label>
+            <Input
+              className={lineInput}
+              value={formData.equipmentDetail}
+              onChange={(e) => setFormData(prev => ({ ...prev, equipmentDetail: e.target.value }))}
+            />
+          </div>
+ 
+            <div className="space-y-2">
+              <Label className="text-sm font-semibold">Priority / ቅድሚያ:</Label>
+              <div className="flex gap-4">
+                <Label className="flex items-center gap-2">
+                  <input type="radio" name="priority" value="high" className="h-4 w-4" />
+                  <span>High / ከፍተኛ</span>
+                </Label>
+                <Label className="flex items-center gap-2">
+                  <input type="radio" name="priority" value="medium" className="h-4 w-4" />
+                  <span>Medium / መካከለኛ</span>
+                </Label>
+                <Label className="flex items-center gap-2">
+                  <input type="radio" name="priority" value="low" className="h-4 w-4" />
+                  <span>Low / ዝቅተኛ</span>
+                </Label>
+              </div>
+   
+      <div>
+  <Label className="text-sm font-bold">
+    Equipment Issues / የመሳሪያ ችግሮች:
+  </Label>
+
+  <table className="w-full border-collapse border border-black text-sm text-center mt-2">
+    <thead>
+     
+
+      {/* Second header row for date inputs */}
+      <TableRow>
+        <TableCell colSpan={5} className="border border-black p-2">
+          <div className="grid grid-cols-2 gap-6 text-left">
+            <div className="space-y-1">
+              <Label className="text-sm font-semibold">
+                Technician's Arrival Date / ስራው የተጀመረበት ጊዜ:
+              </Label>
+              <Input
+                type="datetime-local"
+                className="border border-gray-400 p-1 text-sm w-full"
+                value={formData.arrivalDate}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, arrivalDate: e.target.value }))
+                }
+              />
+            </div>
+            <div className="space-y-1">
+              <Label className="text-sm font-semibold">
+                Estimated Completion Date / ያልቃል ተብሎ የታሰበበት ጊዜ:
+              </Label>
+              <Input
+                type="datetime-local"
+                className="border border-gray-400 p-1 text-sm w-full"
+                value={formData.estimatedCompletion}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    estimatedCompletion: e.target.value,
+                  }))
+                }
+              />
+            </div>
+          </div>
+        </TableCell>
+      </TableRow> 
+      <TableRow>
+        <TableHead className="border border-black p-1 w-[8%]">No./ቁጥር</TableHead>
+        <TableHead className="border border-black p-1">Chassis No./ቻንሲ ቁጥር</TableHead>
+        <TableHead className="border border-black p-1">Plate/Serial No./ታርጋ/መለያ ቁጥር</TableHead>
+        <TableHead className="border border-black p-1">Km/Hour/Days/ኪ.ሜ</TableHead>
+        <TableHead className="border border-black p-1">Location/ቦታ</TableHead>
+      </TableRow>
+    </thead>
+
+    <tbody>
+      {issues.map((issue) => (
+        <TableRow key={issue.id}>
+          <TableCell className="border border-black p-1">{issue.id}</TableCell>
+          <TableCell className="border border-black p-1">
+            <Input
+              className="border-0 p-0 h-6 text-sm text-center w-full"
+              value={issue.chassisNo}
+              onChange={(e) => {
+                const newIssues = [...issues]
+                newIssues[issue.id - 1].chassisNo = e.target.value
+                setIssues(newIssues)
+              }}
+            />
+          </TableCell>
+          <TableCell className="border border-black p-1">
+            <Input
+              className="border-0 p-0 h-6 text-sm text-center w-full"
+              value={issue.plateSerialNo}
+              onChange={(e) => {
+                const newIssues = [...issues]
+                newIssues[issue.id - 1].plateSerialNo = e.target.value
+                setIssues(newIssues)
+              }}
+            />
+          </TableCell>
+          <TableCell className="border border-black p-1">
+            <Input
+              className="border-0 p-0 h-6 text-sm text-center w-full"
+              value={issue.km}
+              onChange={(e) => {
+                const newIssues = [...issues]
+                newIssues[issue.id - 1].km = e.target.value
+                setIssues(newIssues)
+              }}
+            />
+          </TableCell>
+          <TableCell className="border border-black p-1">
+            <Input
+              className="border-0 p-0 h-6 text-sm text-center w-full"
+              value={issue.location}
+              onChange={(e) => {
+                const newIssues = [...issues]
+                newIssues[issue.id - 1].location = e.target.value
+                setIssues(newIssues)
+              }}
+            />
+          </TableCell>
+        </TableRow>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+          {/* Technician's Report Section */}
+          <div className="space-y-4 border-t border-black pt-6">
+            <h3 className="font-bold text-lg">Technician's Report / የቴክኒሽያኑ ሪፖርት</h3>
+            
+            <div className="space-y-2">
+              <Label className="text-sm font-semibold">Problem or Part Causing Failure / ያጋጠመው ችግር ወይንም ለብልሽቱ መንስኤ የሆነው:</Label>
+              <Textarea
+                className="border-0 border-b border-black rounded-none px-0 min-h-[80px] resize-none bg-transparent focus-visible:ring-0"
+                rows={3}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-sm font-semibold">Repair/Service Actions Taken / የተደረገለት የጥገና አይነት:</Label>
+              <Textarea
+                className="border-0 border-b border-black rounded-none px-0 min-h-[80px] resize-none bg-transparent focus-visible:ring-0"
+                rows={3}
+              />
+            </div>
+
+           {/* Recommendations */}
+          <div className="space-y-2 border-t border-black pt-6">
+            <Label className="text-sm font-semibold">Recommendations / ተጨማሪ ሃሳብ:</Label>
+            <Textarea
+              className="border-0 border-b border-black rounded-none px-0 min-h-[80px] resize-none bg-transparent focus-visible:ring-0"
+              rows={3}
+            />
+          </div>
           </div>
 
           {/* Dates Section */}
-          <div className="grid grid-cols-3 gap-6 border-t pt-6">
+          <div className="grid grid-cols-3 gap-6 border-t border-black pt-6">
             <div className="space-y-2">
-              <Label htmlFor="dateStarted" className="font-semibold">
-                Date Started
-              </Label>
+              <Label className="text-sm font-semibold">Date Started / የተጀመረበት ቀን:</Label>
               <Input
-                id="dateStarted"
                 type="date"
+                className={lineInput}
                 value={formData.dateStarted}
                 onChange={(e) => setFormData(prev => ({ ...prev, dateStarted: e.target.value }))}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="dateCompleted" className="font-semibold">
-                Date Completed
-              </Label>
+              <Label className="text-sm font-semibold">Date Completed / ስራው ያለቀበት ቀን:</Label>
               <Input
-                id="dateCompleted"
                 type="date"
+                className={lineInput}
                 value={formData.dateCompleted}
                 onChange={(e) => setFormData(prev => ({ ...prev, dateCompleted: e.target.value }))}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="dateReturned" className="font-semibold">
-                Date Returned
-              </Label>
+              <Label className="text-sm font-semibold">Date Returned / የተመለሰበት ቀን:</Label>
               <Input
-                id="dateReturned"
                 type="date"
+                className={lineInput}
                 value={formData.dateReturned}
                 onChange={(e) => setFormData(prev => ({ ...prev, dateReturned: e.target.value }))}
               />
@@ -260,106 +321,47 @@ export default function TechnicianServiceReport() {
           </div>
 
           {/* Additional Dates */}
-          <div className="grid grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <Label htmlFor="arrivalDate" className="font-semibold">
-                Technician's Arrival Date
-              </Label>
-              <Input
-                id="arrivalDate"
-                type="datetime-local"
-                value={formData.arrivalDate}
-                onChange={(e) => setFormData(prev => ({ ...prev, arrivalDate: e.target.value }))}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="estimatedCompletion" className="font-semibold">
-                Estimated Completion Date
-              </Label>
-              <Input
-                id="estimatedCompletion"
-                type="datetime-local"
-                value={formData.estimatedCompletion}
-                onChange={(e) => setFormData(prev => ({ ...prev, estimatedCompletion: e.target.value }))}
-              />
-            </div>
+         
           </div>
 
-          {/* Priority and Remarks */}
-          <div className="grid grid-cols-2 gap-6 border-t pt-6">
+          {/* Priority and Recommendations */}
+         
             <div className="space-y-2">
-              <Label className="font-semibold">Priority</Label>
-              <div className="flex gap-4">
-                <Label className="flex items-center gap-2">
-                  <input type="radio" name="priority" value="high" className="h-4 w-4" />
-                  <span>High</span>
-                </Label>
-                <Label className="flex items-center gap-2">
-                  <input type="radio" name="priority" value="medium" className="h-4 w-4" />
-                  <span>Medium</span>
-                </Label>
-                <Label className="flex items-center gap-2">
-                  <input type="radio" name="priority" value="low" className="h-4 w-4" />
-                  <span>Low</span>
-                </Label>
-              </div>
+              <Label className="text-sm font-semibold">Remark / አስተያየት:</Label>
+              <Input className={lineInput} placeholder="Additional remarks" />
             </div>
-            <div className="space-y-2">
-              <Label className="font-semibold">Remark</Label>
-              <Input placeholder="Additional remarks" />
-            </div>
-          </div>
+   
 
-          {/* Recommendations */}
-          <div className="space-y-2 border-t pt-6">
-            <Label className="font-semibold">Recommendations</Label>
-            <Textarea
-              placeholder="Additional recommendations and comments..."
-              rows={3}
-            />
-          </div>
+       
 
           {/* Comments Section */}
-          <div className="grid grid-cols-2 gap-6 border-t pt-6">
+          <div className="grid grid-cols-2 gap-6 border-t border-black pt-6">
             <div className="space-y-2">
-              <Label className="font-semibold">Inspector Comment</Label>
+              <Label className="text-sm font-semibold">Inspector Comment / የመርማሪ አስተያየት:</Label>
               <Textarea
-                placeholder="Inspector comments..."
+                className="border-0 border-b border-black rounded-none px-0 min-h-[80px] resize-none bg-transparent focus-visible:ring-0"
                 rows={3}
               />
               <div className="space-y-2 mt-4">
-                <Label className="font-semibold">Inspector Name & Signature</Label>
-                <Input placeholder="Name and signature" />
+                <Label className="text-sm font-semibold">Inspector Name & Signature / የመርማሪ ስምና ፊርማ:</Label>
+                <Input className={lineInput} placeholder="Name and signature" />
               </div>
             </div>
             <div className="space-y-2">
-              <Label className="font-semibold">User Comment</Label>
+              <Label className="text-sm font-semibold">User Comment / የተጠቃሚ አስተያየት:</Label>
               <Textarea
-                placeholder="User comments..."
+                className="border-0 border-b border-black rounded-none px-0 min-h-[80px] resize-none bg-transparent focus-visible:ring-0"
                 rows={3}
               />
               <div className="space-y-2 mt-4">
-                <Label className="font-semibold">User Name & Signature</Label>
-                <Input placeholder="Name and signature" />
+                <Label className="text-sm font-semibold">User Name & Signature / የተጠቃሚ ስምና ፊርማ:</Label>
+                <Input className={lineInput} placeholder="Name and signature" />
               </div>
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex gap-4 pt-6 border-t">
-            <Button type="button" className="flex-1" onClick={handlePrint}>
-              <Printer className="h-4 w-4 mr-2" />
-              Print Form
-            </Button>
-            <Button type="button" className="flex-1 bg-green-600 hover:bg-green-700">
-              <Download className="h-4 w-4 mr-2" />
-              Save & Download
-            </Button>
-          </div>
-
-          {/* Footer Note */}
-          <div className="text-center text-sm text-muted-foreground border-t pt-4">
-            <p>Please make sure that this document is the correct version before use</p>
+          <div className="text-center text-xs border-t border-black pt-3 text-gray-600 italic">
+            Please make sure that this document is the correct version before use.
           </div>
         </CardContent>
       </Card>

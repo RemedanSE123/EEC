@@ -78,15 +78,12 @@ const menuItems: MenuItem[] = [
       },
       {
         title: "Equipment Register",
-        url: "/dashboard/equipment/register",
+        url: "/dashboard/machinery/add",
       },
+     
       {
-        title: "Status Tracking",
-        url: "/dashboard/equipment/status",
-      },
-      {
-        title: "Maintenance History",
-        url: "/dashboard/equipment/history",
+        title: "Equipment Update ",
+        url: "/dashboard/machinery/edit/1",
       },
     ],
   },

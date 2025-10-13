@@ -36,8 +36,8 @@ export default function DashboardLayout({
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        {/* Enhanced Navbar */}
-        <header className="flex h-16 shrink-0 items-center justify-between border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 px-6">
+        {/* Fixed Header - Only changed positioning classes */}
+        <header className="sticky top-0 z-50 flex h-16 shrink-0 items-center justify-between border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 px-6">
           <div className="flex items-center gap-4">
             <SidebarTrigger className="-ml-2 hover:bg-accent transition-colors" />
             
@@ -153,7 +153,7 @@ export default function DashboardLayout({
           </div>
         </header>
 
-        {/* Main Content */}
+        {/* Main Content - No changes needed here */}
         <div className="flex-1 overflow-auto bg-gradient-to-br from-background to-muted/20">
           <div className="container mx-auto p-6">{children}</div>
         </div>
