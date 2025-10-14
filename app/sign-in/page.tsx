@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
@@ -11,7 +10,14 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { ArrowLeft, Loader2, Eye, EyeOff, Mail, Lock, Building } from "lucide-react"
+import { 
+  ArrowLeft, 
+  Loader2, 
+  Eye, 
+  EyeOff, 
+  Mail, 
+  Lock 
+} from "lucide-react"
 import { motion } from "framer-motion"
 
 const fadeInUp = {
@@ -22,27 +28,48 @@ const fadeInUp = {
 
 export default function SignInPage() {
   const router = useRouter()
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  })
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
   const [showPassword, setShowPassword] = useState(false)
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }))
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError("")
     setIsLoading(true)
 
-    // Simulate authentication
-    setTimeout(() => {
-      if (email && password) {
-        // In a real app, you would validate credentials here
-        router.push("/dashboard")
-      } else {
-        setError("Please enter both email and password")
-        setIsLoading(false)
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Login failed')
       }
-    }, 1000)
+
+      // Login successful - redirect to dashboard
+      router.push('/dashboard')
+    } catch (error: any) {
+      setError(error.message)
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -87,7 +114,7 @@ export default function SignInPage() {
           <Card className="border-0 shadow-2xl bg-gradient-to-br from-background to-muted/50 relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-teal-500/5" />
             <CardHeader className="space-y-1 relative z-10">
-              <CardTitle className="text-2xl font-bold text-center">Welcome back</CardTitle>
+              <CardTitle className="text-2xl font-bold text-center">Welcome Back</CardTitle>
               <CardDescription className="text-center">
                 Sign in to your EEC Management System account
               </CardDescription>
@@ -104,48 +131,38 @@ export default function SignInPage() {
                     </Alert>
                   </motion.div>
                 )}
-                
-                <motion.div 
-                  className="space-y-2"
-                  variants={fadeInUp}
-                >
+
+                <div className="space-y-2">
                   <Label htmlFor="email" className="flex items-center gap-2">
                     <Mail className="h-4 w-4 text-cyan-600" />
-                    Email
+                    Email Address
                   </Label>
                   <Input
                     id="email"
+                    name="email"
                     type="email"
-                    placeholder="name@eec.gov.et"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="john.doe@eec.gov.et"
+                    value={formData.email}
+                    onChange={handleChange}
                     required
                     disabled={isLoading}
                     className="bg-background/50"
                   />
-                </motion.div>
-                
-                <motion.div 
-                  className="space-y-2"
-                  variants={fadeInUp}
-                  transition={{ delay: 0.1 }}
-                >
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="password" className="flex items-center gap-2">
-                      <Lock className="h-4 w-4 text-cyan-600" />
-                      Password
-                    </Label>
-                    <Link href="/forgot-password" className="text-sm text-cyan-600 hover:underline">
-                      Forgot password?
-                    </Link>
-                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="password" className="flex items-center gap-2">
+                    <Lock className="h-4 w-4 text-cyan-600" />
+                    Password
+                  </Label>
                   <div className="relative">
                     <Input
                       id="password"
+                      name="password"
                       type={showPassword ? "text" : "password"}
                       placeholder="Enter your password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      value={formData.password}
+                      onChange={handleChange}
                       required
                       disabled={isLoading}
                       className="bg-background/50 pr-10"
@@ -164,27 +181,31 @@ export default function SignInPage() {
                       )}
                     </Button>
                   </div>
-                </motion.div>
-                
-                <motion.div
-                  variants={fadeInUp}
-                  transition={{ delay: 0.2 }}
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    {/* You can add a remember me checkbox here if needed */}
+                  </div>
+                  <Link href="/forgot-password" className="text-sm text-cyan-600 hover:underline">
+                    Forgot password?
+                  </Link>
+                </div>
+
+                <Button 
+                  type="submit" 
+                  className="w-full bg-cyan-600 hover:bg-cyan-700" 
+                  disabled={isLoading}
                 >
-                  <Button 
-                    type="submit" 
-                    className="w-full bg-cyan-600 hover:bg-cyan-700 h-11" 
-                    disabled={isLoading}
-                  >
-                    {isLoading ? (
-                      <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Signing in...
-                      </>
-                    ) : (
-                      "Sign In"
-                    )}
-                  </Button>
-                </motion.div>
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Signing in...
+                    </>
+                  ) : (
+                    "Sign In"
+                  )}
+                </Button>
               </form>
             </CardContent>
             <CardFooter className="flex flex-col space-y-4 relative z-10">

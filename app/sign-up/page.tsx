@@ -1,8 +1,7 @@
 "use client"
 
 import type React from "react"
-
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
@@ -12,6 +11,13 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Checkbox } from "@/components/ui/checkbox"
+import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { 
   ArrowLeft, 
   Loader2, 
@@ -58,6 +64,32 @@ const checkPasswordStrength = (password: string) => {
   return { checks, strength }
 }
 
+// Types for our data
+interface Department {
+  id: string
+  name: string
+  code: string
+}
+
+interface Position {
+  id: string
+  title: string
+  department_id: string
+  department_name: string
+}
+
+interface WorkLocation {
+  id: string
+  name: string
+  city: string
+}
+
+interface ReferenceData {
+  departments: Department[]
+  positions: Position[]
+  workLocations: WorkLocation[]
+}
+
 export default function SignUpPage() {
   const router = useRouter()
   const [currentStep, setCurrentStep] = useState(1)
@@ -79,6 +111,11 @@ export default function SignUpPage() {
     password: "",
     confirmPassword: "",
   })
+  const [referenceData, setReferenceData] = useState<ReferenceData>({
+    departments: [],
+    positions: [],
+    workLocations: []
+  })
   const [profileImage, setProfileImage] = useState<string | null>(null)
   const [agreedToTerms, setAgreedToTerms] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -86,10 +123,43 @@ export default function SignUpPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
+  // Fetch all reference data in one call
+  useEffect(() => {
+    const fetchReferenceData = async () => {
+      try {
+        const response = await fetch('/api/reference-data')
+        const data = await response.json()
+        setReferenceData(data)
+      } catch (error) {
+        console.error('Error fetching reference data:', error)
+        setError('Failed to load form data. Please refresh the page.')
+      }
+    }
+
+    fetchReferenceData()
+  }, [])
+
+  // Get positions filtered by selected department
+  const getFilteredPositions = () => {
+    if (!formData.department) return []
+    return referenceData.positions.filter(position => 
+      position.department_id === formData.department
+    )
+  }
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
+    }))
+  }
+
+  const handleSelectChange = (name: string, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+      // Reset position when department changes
+      ...(name === 'department' && { position: '' })
     }))
   }
 
@@ -165,10 +235,32 @@ export default function SignUpPage() {
 
     setIsLoading(true)
 
-    // Simulate account creation
-    setTimeout(() => {
-      router.push("/dashboard")
-    }, 1500)
+    try {
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...formData,
+          profileImage,
+          agreedToTerms,
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Registration failed')
+      }
+
+      // Registration successful
+      router.push('/sign-up/success')
+    } catch (error: any) {
+      setError(error.message)
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   const { checks, strength } = checkPasswordStrength(formData.password)
@@ -219,11 +311,9 @@ export default function SignUpPage() {
               <div className="relative">
                 <div className="w-24 h-24 rounded-full bg-muted flex items-center justify-center overflow-hidden border-4 border-cyan-100 dark:border-cyan-900">
                   {profileImage ? (
-                    <Image
+                    <img
                       src={profileImage}
                       alt="Profile"
-                      width={96}
-                      height={96}
                       className="w-full h-full object-cover"
                     />
                   ) : (
@@ -343,16 +433,22 @@ export default function SignUpPage() {
                 <Building className="h-4 w-4 text-cyan-600" />
                 Department *
               </Label>
-              <Input
-                id="department"
-                name="department"
-                placeholder="Maintenance & Operations"
+              <Select
                 value={formData.department}
-                onChange={handleChange}
-                required
+                onValueChange={(value) => handleSelectChange('department', value)}
                 disabled={isLoading}
-                className="bg-background/50"
-              />
+              >
+                <SelectTrigger className="bg-background/50">
+                  <SelectValue placeholder="Select department" />
+                </SelectTrigger>
+                <SelectContent>
+                  {referenceData.departments.map((dept) => (
+                    <SelectItem key={dept.id} value={dept.id}>
+                      {dept.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="space-y-2">
@@ -360,16 +456,26 @@ export default function SignUpPage() {
                 <Briefcase className="h-4 w-4 text-cyan-600" />
                 Position/Role *
               </Label>
-              <Input
-                id="position"
-                name="position"
-                placeholder="Senior Maintenance Engineer"
+              <Select
                 value={formData.position}
-                onChange={handleChange}
-                required
-                disabled={isLoading}
-                className="bg-background/50"
-              />
+                onValueChange={(value) => handleSelectChange('position', value)}
+                disabled={isLoading || !formData.department}
+              >
+                <SelectTrigger className="bg-background/50">
+                  <SelectValue placeholder={
+                    formData.department 
+                      ? "Select position" 
+                      : "Select department first"
+                  } />
+                </SelectTrigger>
+                <SelectContent>
+                  {getFilteredPositions().map((position) => (
+                    <SelectItem key={position.id} value={position.id}>
+                      {position.title}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="space-y-2">
@@ -377,16 +483,22 @@ export default function SignUpPage() {
                 <MapPin className="h-4 w-4 text-cyan-600" />
                 Work Location *
               </Label>
-              <Input
-                id="workLocation"
-                name="workLocation"
-                placeholder="Addis Ababa Main Office"
+              <Select
                 value={formData.workLocation}
-                onChange={handleChange}
-                required
+                onValueChange={(value) => handleSelectChange('workLocation', value)}
                 disabled={isLoading}
-                className="bg-background/50"
-              />
+              >
+                <SelectTrigger className="bg-background/50">
+                  <SelectValue placeholder="Select work location" />
+                </SelectTrigger>
+                <SelectContent>
+                  {referenceData.workLocations.map((location) => (
+                    <SelectItem key={location.id} value={location.id}>
+                      {location.name} {location.city && `- ${location.city}`}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="space-y-2">
